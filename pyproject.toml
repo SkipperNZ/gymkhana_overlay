@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gymkhana-overlay"
+version = "0.1.0"
+description = "Desktop editor for synchronizing gymkhana course overlays with video"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Gymkhana Overlay contributors" }]
+dependencies = [
+    "numpy>=2.1,<3",
+    "pillow>=11,<13",
+    "pydantic>=2.10,<3",
+    "pyside6>=6.8,<7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-qt>=4.4,<5",
+]
+
+[project.gui-scripts]
+gymkhana-overlay = "gymkhana_overlay.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gymkhana_overlay"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = ["integration: tests that invoke external media tools"]

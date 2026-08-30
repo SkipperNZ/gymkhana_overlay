@@ -150,7 +150,7 @@ activemq-data/
 # Environments
 .env
 .envrc
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -202,6 +202,19 @@ cython_debug/
 # .vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
+
+# Gymkhana Overlay local outputs
+renders/
+*.gko.json.bak
+*.partial.mp4
+*.partial.mov
+.DS_Store
+
+# Local working project kept at the repository root
+/*.mp4
+/*.mov
+/project.gko.json
+/assets/
 
 # Ruff stuff:
 .ruff_cache/
